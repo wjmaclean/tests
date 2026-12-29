@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>APZ: wheel listener that never returns</title>
+<style>
+  body { font-family: sans-serif; margin: 1em; }
+  #results { padding: .5em; margin-bottom: 1em; background: #eef; font-family: monospace; min-height: 1.5em; }
+  #region { width: 400px; height: 300px; overflow: auto; border: 2px solid #333; }
+  #content { position: relative; height: 3000px; background: linear-gradient(#fff, #08f, #fff, #f80, #fff); padding: 1em; }
+  /* Region is 300px tall, so 150px is halfway down the initially visible part. */
+  #target { position: absolute; top: 150px; left: 1em; padding: .5em; background: #fff; border: 1px solid #333; }
+</style>
+<div id="results">No click yet</div>
+<label><input type="checkbox" id="armed" checked> Wheel listener hangs the main thread for 30s on the first wheel event (later events return immediately)</label>
+<br><label><input type="checkbox" id="prevent" checked> Call preventDefault() when the wheel listener returns</label>
+<div id="region"><div id="content">Scroll here with the wheel, then click the link.<a id="target" href="https://cbc.ca/news">Nav target</a></div></div>
+<script>
+const results = document.getElementById("results");
+const armed = document.getElementById("armed");
+const prevent = document.getElementById("prevent");
+
+const HANG_MS = 30000;
+let hung = false;
+
+document.getElementById("region").addEventListener("wheel", e => {
+  if (!armed.checked) {
+    return;
+  }
+  if (!hung) {
+    hung = true;
+    // Atomics.wait would avoid burning a core, but it isn't usable on the main
+    // thread without cross-origin isolation, so spin on a cheap clock check.
+    const end = performance.now() + HANG_MS;
+    while (performance.now() < end) {}
+  }
+  if (prevent.checked) {
+    e.preventDefault();
+  }
+});
+
+// A click on the link bubbles to the region, so both listeners run for the
+// same event object; collect the names of the listeners per event.
+let lastEvent = null;
+let invoked = [];
+
+function logClick(name, e) {
+  if (e !== lastEvent) {
+    lastEvent = e;
+    invoked = [];
+  }
+  invoked.push(name);
+  results.textContent =
+    `Last click: ${new Date().toLocaleTimeString()} at x=${e.clientX}, ` +
+    `y=${e.clientY} (listeners: ${invoked.join(", ")})`;
+}
+
+document.getElementById("region").addEventListener("click", e => {
+  logClick("region", e);
+});
+</script>
