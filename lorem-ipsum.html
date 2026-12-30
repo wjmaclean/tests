@@ -1,4 +1,16 @@
 <!DOCTYPE html>
+<head>
+  <script>
+    document.body.addEventListener('wheel', (event) => {
+      console.log({
+        deltaX: event.deltaX, // Horizontal scroll amount
+        deltaY: event.deltaY, // Vertical scroll amount
+        deltaZ: event.deltaZ, // Z-axis scroll amount
+        deltaMode: event.deltaMode // Unit of measurement (0 = pixels, 1 = lines, 2 = pages)
+      });
+}, { passive: true });
+  </script>
+</head>
 <body>
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce vel lectus nec sem vehicula faucibus. Sed a ligula dictum, ultrices eros at, ultricies ipsum. Curabitur tortor ex, rutrum eget libero non, pharetra consectetur lacus. Nulla vitae cursus mauris, eget varius ligula. Maecenas dapibus eros nec justo feugiat laoreet. Etiam posuere dolor in dignissim finibus. Aenean scelerisque augue eu felis sollicitudin, sit amet lacinia lectus sodales. Mauris blandit metus justo, ac gravida dui dapibus nec. Vestibulum finibus arcu laoreet, faucibus ex non, cursus ex. Donec pellentesque augue mauris, id lobortis mi elementum eu. Fusce in eros gravida, maximus est vel, ornare enim. Donec fermentum ipsum quis turpis elementum congue. Donec feugiat eu nulla id vehicula. Pellentesque ultrices vitae neque non maximus. Cras non placerat quam, ut aliquam est.<br>
 
