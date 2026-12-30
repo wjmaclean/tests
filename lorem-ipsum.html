@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <head>
   <script>
+    document.addEventListener("DOMContentLoaded", (event) => {
     document.body.addEventListener('wheel', (event) => {
-      console.log({
-        deltaX: event.deltaX, // Horizontal scroll amount
-        deltaY: event.deltaY, // Vertical scroll amount
-        deltaZ: event.deltaZ, // Z-axis scroll amount
-        deltaMode: event.deltaMode // Unit of measurement (0 = pixels, 1 = lines, 2 = pages)
-      });
-}, { passive: true });
+        console.log({
+          deltaX: event.deltaX, // Horizontal scroll amount
+          deltaY: event.deltaY, // Vertical scroll amount
+          deltaZ: event.deltaZ, // Z-axis scroll amount
+          deltaMode: event.deltaMode // Unit of measurement (0 = pixels, 1 = lines, 2 = pages)
+        });
+      }, { passive: true });
+    });
   </script>
 </head>
 <body>
